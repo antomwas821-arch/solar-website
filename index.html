@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunPeak Solar Solutions | Reliable Solar Energy in Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION HEADER -->
+    <header id="header">
+        <div class="container nav-container">
+            <div class="brand-container" id="brandContainer">
+                <button onclick="handleLogoClick()" class="logo" id="menuToggleBtn" title="Click to toggle menu, or navigate home">
+                  
+    <i class="fa-solid fa-solar-panel"></i>SunPeak<span>Solar</span>
+</a>
+                </button>
+
+                <button type="button" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-controls="menuBarDropdown" title="Toggle menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav class="nav-links" id="menuBarDropdown">
+                    <a href="#" onclick="switchView('home'); return false;" id="nav-home" class="active">Home</a>
+                    <a href="#" onclick="switchView('featured'); return false;" id="nav-featured">Solar Packages</a>
+                    <a href="#" onclick="switchView('systems'); return false;" id="nav-systems">Solar Systems</a>
+                    <a href="#" onclick="switchView('team'); return false;" id="nav-team">Our Team</a>
+                    <a href="#" onclick="switchView('about'); return false;" id="nav-about">About Us</a>
+                    <a href="#" onclick="switchView('services'); return false;" id="nav-services">Services</a>
+                    <a href="#" onclick="switchView('blog'); return false;" id="nav-blog">Blog</a>
+                    <a href="#" onclick="switchView('testimonials'); return false;" id="nav-testimonials">Testimonials</a>
+                    <a href="#" onclick="switchView('contact'); return false;" id="nav-contact">Contact</a>
+                </nav>
+            </div>
+
+            <div class="nav-cta-wrapper">
+                <a href="#" onclick="openVipModal(); return false;" class="nav-cta"><i class="fa-solid fa-phone-volume"></i> Free Solar Consultation</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE 1: HOME -->
+    <section id="view-home" class="view-section active-view">
+        <div class="hero">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=2000')"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=2000')"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=2000')"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=2000')"></div>
+            </div>
+
+            <div class="slider-arrow slider-prev" onclick="prevSlide()" title="Previous Image"><i class="fa-solid fa-chevron-left"></i></div>
+            <div class="slider-arrow slider-next" onclick="nextSlide()" title="Next Image"><i class="fa-solid fa-chevron-right"></i></div>
+
+            <div class="slider-dots" id="sliderDots">
+                <span class="slider-dot active" onclick="currentSlide(0)"></span>
+                <span class="slider-dot" onclick="currentSlide(1)"></span>
+                <span class="slider-dot" onclick="currentSlide(2)"></span>
+                <span class="slider-dot" onclick="currentSlide(3)"></span>
+            </div>
+
+            <div class="hero-content-wrapper active-slide-content" id="slide-content-0">
+                <span class="slide-badge">Clean Energy for Every Home</span>
+                <h1>Power Your Home with Clean, Reliable Solar Energy</h1>
+                <p>Cut your electricity costs and enjoy dependable power with solar solutions designed for Kenyan homes and businesses.</p>
+                <button class="slide-action-btn" onclick="switchView('featured')">Explore Solar Packages <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="hero-content-wrapper" id="slide-content-1">
+                <span class="slide-badge">Residential Solar</span>
+                <h1>Reliable Power, Day and Night</h1>
+                <p>Store the sun’s energy and keep essential appliances running with a properly sized solar and battery system.</p>
+                <button class="slide-action-btn" onclick="switchView('featured')">View Home Systems <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="hero-content-wrapper" id="slide-content-2">
+                <span class="slide-badge">Commercial Solar</span>
+                <h1>Power Your Business with Solar</h1>
+                <p>Reduce operating costs and protect your business from unreliable grid supply with scalable solar installations.</p>
+                <button class="slide-action-btn" onclick="switchView('featured')">Explore Business Solar <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="hero-content-wrapper" id="slide-content-3">
+                <span class="slide-badge">Expert Installation & Support</span>
+                <h1>Make the Switch to Solar with Confidence</h1>
+                <p>From site assessment and system design to installation and after-sales support, our team is with you at every step.</p>
+                <button class="slide-action-btn" onclick="switchView('contact')">Get a Free Assessment <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- HOME GALLERY -->
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>Solar Energy Solutions</h2>
+                <p>Explore practical solar solutions for homes, shops, farms and offices.</p>
+            </div>
+
+            <div class="home-gallery-grid">
+                <div class="home-gallery-card" onclick="openPropertyDetail(5)">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=800" alt="Solar panels for homes">
+                    <div class="home-gallery-overlay">
+                        <h4>Home Solar Systems</h4>
+                        <p>Nakuru, Kenya</p>
+                    </div>
+                </div>
+                <div class="home-gallery-card" onclick="openPropertyDetail(6)">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800" alt="Solar water pumping">
+                    <div class="home-gallery-overlay">
+                        <h4>Solar Water Pumping</h4>
+                        <p>Farms & Rural Homes</p>
+                    </div>
+                </div>
+                <div class="home-gallery-card" onclick="openPropertyDetail(7)">
+                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=800" alt="Commercial solar power">
+                    <div class="home-gallery-overlay">
+                        <h4>Commercial Solar Installations</h4>
+                        <p>Businesses across Kenya</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: FEATURED SOLAR PACKAGES -->
+    <section id="view-featured" class="view-section">
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>Our Popular Solar Packages</h2>
+                <p>Explore flexible solar packages for different energy needs and budgets.</p>
+            </div>
+            <div class="property-grid" id="featured-page-grid"></div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="slide-action-btn" onclick="switchView('systems')">View All Solar Systems Catalog <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: SOLAR SYSTEM CATALOG -->
+    <section id="view-systems" class="view-section">
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>All Available Solar Systems</h2>
+                <p>Compare solar solutions for homes, businesses and farms. Contact us for a site assessment and a tailored quotation.</p>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="property-filter-input" placeholder="Search solar package or application..." onkeyup="filterCatalog()">
+                <select id="property-type-filter" onchange="filterCatalog()">
+                    <option value="all">All Solar Applications</option>
+                    <option value="Home">Home Solar</option>
+                    <option value="Business">Business Solar</option>
+                    <option value="Farm">Solar Pumps</option>
+                </select>
+                <select id="property-sort-select" onchange="filterCatalog()">
+                    <option value="default">Sort By: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="likes">Most Liked</option>
+                </select>
+            </div>
+
+            <div class="property-grid" id="all-properties-grid"></div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: SOLAR SYSTEM DETAIL -->
+    <section id="view-property-detail" class="view-section">
+        <div class="container section-padding" id="property-detail-container"></div>
+    </section>
+
+    <!-- PAGE 5: AGENTS -->
+    <section id="view-team" class="view-section">
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>Meet Our Expert Our Team</h2>
+                <p>Friendly solar specialists ready to help you choose, install and maintain the right system.</p>
+            </div>
+            <div class="agent-grid" id="team-grid"></div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: AGENT PROFILE -->
+    <section id="view-agent-detail" class="view-section">
+        <div class="container section-padding" id="agent-detail-container"></div>
+    </section>
+
+    <!-- PAGE 7: ABOUT US -->
+    <section id="view-about" class="view-section">
+        <div class="container section-padding">
+            <div class="about-grid">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=1000" alt="Solar panels generating clean energy" style="width:100%; border-radius:14px; box-shadow:var(--shadow-lg);">
+                </div>
+                <div>
+                    <h2 style="font-size: 38px; margin-bottom: 20px;">Powering a Brighter, More Sustainable Kenya</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">SunPeak Solar Solutions helps homes and businesses access dependable, affordable and clean energy. We provide solar system design, supply, installation and ongoing support across Kenya.</p>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px;">
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent);">
+                            <h3 style="font-size: 30px; color: var(--accent); margin-bottom: 4px;">500+</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Solar Consultations</p>
+                        </div>
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent);">
+                            <h3 style="font-size: 30px; color: var(--accent); margin-bottom: 4px;" id="aboutLikesCounter">7,306+</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 8: SERVICES -->
+    <section id="view-services" class="view-section">
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>Complete Solar Energy Services</h2>
+                <p>Practical solar solutions, professionally designed around your energy use and budget.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-key"></i></div>
+                    <h3>Solar System Design</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">Personalised system sizing based on your appliances, energy use, roof space and backup requirements.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Professional Installation</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">Supply and installation of solar panels, inverters, batteries and mounting equipment, subject to site assessment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Maintenance & Support</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">Guidance on system operation, routine maintenance and after-sales support to help your solar investment perform well.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 9: BLOG -->
+    <section id="view-blog" class="view-section">
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>Solar Tips & Energy Insights</h2>
+                <p>Expert commentary, market forecasts, and design inspirations from top industry analysts.</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=600" alt="Blog 1" class="blog-img">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;">Market Trends</span>
+                    <h3 style="font-size: 18px; margin: 8px 0;">Why Solar Energy Makes Sense for Kenyan Homes</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Learn how solar energy can lower bills, improve reliability and support a cleaner environment.</p>
+                </div>
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=600" alt="Blog 2" class="blog-img">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;">Investment</span>
+                    <h3 style="font-size: 18px; margin: 8px 0;">How to Choose the Right Solar System for Your Home</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Understand your electricity needs before selecting panel, inverter and battery capacity.</p>
+                </div>
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=600" alt="Blog 3" class="blog-img">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;">Lifestyle</span>
+                    <h3 style="font-size: 18px; margin: 8px 0;">Solar Power for Farms and Small Businesses</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Explore solar pumping and scalable energy systems for productive farms and growing businesses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 10: TESTIMONIALS -->
+    <section id="view-testimonials" class="view-section">
+        <div class="container section-padding">
+            <div class="section-header">
+                <h2>Client Testimonials</h2>
+                <p>Hear from customers who are making the switch to cleaner, more reliable energy.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; font-size: 14px; margin-bottom: 16px;">"The team explained the options clearly and helped us choose a solar system that fits our home."</p>
+                    <strong>— Richard & Elizabeth Davenport</strong>
+                </div>
+                <div class="testimonial-card">
+                    <div style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; font-size: 14px; margin-bottom: 16px;">"Our solar installation was professional and the backup power has made a big difference to our business."</p>
+                    <strong>— Harrison Vance</strong>
+                </div>
+                <div class="testimonial-card">
+                    <div style="color: var(--accent); margin-bottom: 12px; font-size: 16px;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; font-size: 14px; margin-bottom: 16px;">"Good service from the first assessment to installation. I would recommend getting a solar consultation."</p>
+                    <strong>— Dr. Genevieve Laurent</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 11: CONTACT -->
+    <section id="view-contact" class="view-section">
+        <div class="container section-padding">
+            <div class="contact-wrapper">
+                <div class="contact-info-side">
+                    <h2>Talk to Our Solar Team</h2>
+                    <p>Have questions about solar panels, batteries, solar water pumps or installation? Contact our team for guidance.</p>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Our Location</strong>
+                            <p style="font-size: 14px;">NAKURU, KENYA</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <strong>Direct Line</strong>
+                            <p style="font-size: 14px;"><a href="tel:+254114445777">+254 114 445 777</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong>Electronic Mail</strong>
+                            <p style="font-size: 14px;"><a href="mailto:antomwas821@gmail.com">antomwas821@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="quick-contact-buttons">
+                        <a href="tel:+254114445777" class="call-btn"><i class="fa-solid fa-phone"></i> Call Now</a>
+                        <a href="#" class="call-btn whatsapp" onclick="openWhatsApp('Hello SunPeak Solar, I would like to enquire about a solar system.'); return false;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-side">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone (optional)</label>
+                            <input type="tel" name="phone" placeholder="+254 7XX XXX XXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Secure Message</button>
+                        <button type="button" class="submit-btn whatsapp-btn" onclick="contactViaWhatsApp()">
+                            <i class="fa-brands fa-whatsapp"></i> Send via WhatsApp
+                        </button>
+                        <div id="contactStatus" class="form-status" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D ROTATION & LIGHTBOX MODAL -->
+    <div class="rotation-modal-overlay" id="rotationModal">
+        <div class="rotation-modal-container">
+            <button class="rotation-close-btn" onclick="closeRotationModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 15px;">
+                <span class="slide-badge" id="rotationModalTag">Exclusive</span>
+                <h2 id="rotationModalTitle" style="color: white; font-size: 24px; margin-top: 4px;">Solar Package</h2>
+                <p id="rotationModalLocation" style="color: #94a3b8; font-size: 13px;"><i class="fa-solid fa-location-dot"></i> Location</p>
+            </div>
+
+            <div class="viewer-stage" id="viewerStage">
+                <img id="rotationModalImg" src="" alt="Solar System" draggable="false">
+            </div>
+
+            <div class="viewer-controls-bar">
+                <div class="rotation-hint"><i class="fa-solid fa-arrows-spin"></i> Click & drag or use buttons to rotate/pan image</div>
+                <div class="viewer-btn-group">
+                    <button class="viewer-action-btn" onclick="rotateImage(-45)" title="Rotate Left"><i class="fa-solid fa-rotate-left"></i> Rotate</button>
+                    <button class="viewer-action-btn" onclick="zoomImage(0.25)" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom In</button>
+                    <button class="viewer-action-btn" onclick="zoomImage(-0.25)" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i> Zoom Out</button>
+                    <button class="viewer-action-btn" onclick="resetImageView()" title="Reset View"><i class="fa-solid fa-rotate"></i> Reset</button>
+                </div>
+            </div>
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="slide-action-btn" id="modalViewDetailsBtn">View System Details <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solar CALLBACK MODAL -->
+    <div class="modal-overlay" id="vipModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeVipModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+            <div id="vipFormWrap">
+                <h2 style="margin-bottom: 8px;">Request Free Solar Consultation</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">Our solar team will contact you to discuss your energy needs.</p>
+                <a href="tel:+254114445777" class="vip-quick-call"><i class="fa-solid fa-phone"></i> Or call us directly now</a>
+
+                <form id="vipForm" onsubmit="handleVipSubmit(event)">
+                    <input type="hidden" name="_captcha" value="false">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" name="client_name" required placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="client_phone" required placeholder="+254 7XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label>Solar Application</label>
+                        <select name="solar_application">
+                            <option value="Home solar">Home solar</option>
+                            <option value="Business solar">Business solar</option>
+                            <option value="Solar water pumping">Solar water pumping</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Request Consultation</button>
+                </form>
+            </div>
+
+            <div id="vipSuccess" class="vip-success">
+                <div class="check"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Request Received</h3>
+                <p>Our solar team will contact <strong id="vipPhoneEcho"></strong> shortly. Want to speak right now?</p>
+                <a href="tel:+254114445777" class="submit-btn"><i class="fa-solid fa-phone"></i> Call SunPeak Solar</a>
+                <a id="vipWhatsAppNow" href="#" target="_blank" rel="noopener" class="submit-btn whatsapp-btn" style="margin-top:0;"><i class="fa-brands fa-whatsapp"></i> Chat / Call on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color: var(--white); margin-bottom: 8px; cursor: pointer; font-size: 16px;" onclick="switchView('home')">
+                        <i class="fa-solid fa-solar-panel"></i>SunPeak<span>Solar</span>
+                    </div>
+                    <p>Reliable solar energy solutions for homes, businesses and farms across Kenya.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="switchView('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="switchView('featured'); return false;">Solar Packages</a></li>
+                        <li><a href="#" onclick="switchView('systems'); return false;">Solar Systems</a></li>
+                        <li><a href="#" onclick="switchView('team'); return false;">Our Team</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Solar Solutions</h4>
+                    <ul>
+                        <li><a href="#" onclick="switchView('featured'); return false;">Modern Home Solar</a></li>
+                        <li><a href="#" onclick="switchView('systems'); return false;">Skyline Business Solar</a></li>
+                        <li><a href="#" onclick="switchView('services'); return false;">Solar Consultation</a></li>
+                        <li><a href="#" onclick="switchView('blog'); return false;">Solar Energy Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p style="margin-bottom: 6px;">Subscribe for practical solar tips and company updates.</p>
+                    <form id="newsletterForm" onsubmit="handleNewsletterSubmit(event)" style="display: flex; gap: 6px;">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="email" name="newsletter_email" required placeholder="Enter email" style="padding: 6px 10px; border-radius: 4px; border: none; outline: none; width: 100%; font-size: 11px;">
+                        <button type="submit" aria-label="Subscribe" style="background: var(--accent); color: white; border: none; padding: 0 10px; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SunPeak Solar Solutions. Clean energy for a brighter future in Kenya.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
